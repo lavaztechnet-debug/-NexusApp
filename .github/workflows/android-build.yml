@@ -1,0 +1,49 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Source Code
+      uses: actions/checkout@v4
+
+    - name: Set up Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '20'
+
+    - name: Install Project Dependencies
+      run: npm install
+
+    - name: Set up Java Environment
+      uses: actions/setup-java@v4
+      with:
+        distribution: 'zulu'
+        java-version: '17'
+
+    - name: Set up Android SDK Engine
+      uses: android-actions/setup-android@v3
+
+    - name: Construct Android Studio Wrapper
+      run: |
+        npx cap add android
+        npx cap sync android
+
+    - name: Compile Debug APK Binary
+      run: |
+        cd android
+        chmod +x ./gradlew
+        ./gradlew assembleDebug
+
+    - name: Output Completed App File
+      uses: actions/upload-artifact@v4
+      with:
+        name: nexus-mobile-apk
+        path: android/app/build/outputs/apk/debug/app-debug.apk
+

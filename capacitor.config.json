@@ -1,0 +1,7 @@
+{
+  "appId": "com.nexus.dashboard",
+  "appName": "Nexus Dashboard",
+  "webDir": "www",
+  "bundledWebRuntime": false
+}
+
